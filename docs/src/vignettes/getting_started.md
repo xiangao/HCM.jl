@@ -138,8 +138,10 @@ exact estimand contrast and what a no-spillover analysis misses here.
 
 ## Nested confounder (three levels)
 
-Students in classes in schools, with confounding at *both* aggregate levels. The identified effect
-is the within-class effect; the Mundlak group-mean coefficients are a confounding diagnostic.
+Say we have students in classes and classes in schools. *Both* class and school
+characteristics can confound the comparison. We identify the effect within a class. We can
+look at the coefficients of the class and school means in the Mundlak specification to check
+for confounding.
 
 ```mermaid
 flowchart TB
@@ -245,13 +247,13 @@ compare_fe:  HCM backdoor 0.329,  Naive OLS 0.957     # naive omits q^{a|z} ⇒ 
 Picking a motif is a modelling decision about *your* problem, not a default. Three questions
 settle it.
 
-**1. Is the inner index an exchangeable population, or is it time?**
-HCM nests *exchangeable* subunits inside units — students in schools, cells in patients. It relies
-on within-unit exchangeability for the collapse to a flat model. Classic **panel data** nests *time
-periods* inside units, and periods are generally **not** exchangeable (trends, dynamics, serial
-correlation, ordered before/after). So HCM fits panel-*like* data when the inner index is a genuine
-exchangeable population (e.g. many individuals per region-year), not the time axis itself. For
-spillovers across time or space, panel/spatial methods are usually the better tool.
+**1. Can we interchange the observations within a unit?** Say the observations are students in a
+school or cells in a patient. We use exchangeability within the unit when we collapse the
+HCM. Now say the observations are years for the same person. Would we be willing to
+interchange last year and this year? We usually have trends, dynamics or serial correlation
+and we care which observation came first. Even in a panel we can sometimes use an HCM. For
+example we might have many *exchangeable* individuals in each region and year. For
+spillovers over time or across locations I would usually try a panel or spatial model.
 
 **2. Which effect do you actually want — direct or total?**
 The motifs target different estimands:

@@ -2,14 +2,11 @@
 
 [![docs](https://img.shields.io/badge/docs-dev-blue.svg)](https://xiangao.github.io/HCM.jl/)
 
-Hierarchical causal models in Julia (Weinstein & Blei 2024), estimated with Turing.
-Four motifs — **confounder**, **confounder & interference**, **nested**, **instrument** — each with
-**hard and soft (stochastic) interventions**, plus a **general identification engine** that collapses
-an arbitrary HCM graph to an ADMG and runs do-calculus via
-[CausalGraphs.jl](https://github.com/xiangao/CausalGraphs.jl).
+We use Turing to estimate the hierarchical causal models of Weinstein & Blei (2024) in Julia. Suppose we intervene on one variable. We can set its value or draw it at random. We can try either intervention in each of four examples, confounding, confounding with interference, nesting and an **instrument**. For identification we can also start with an arbitrary HCM graph. We collapse it to an ADMG and use [CausalGraphs.jl](https://github.com/xiangao/CausalGraphs.jl) for the do-calculus.
 
-**Documentation: <https://xiangao.github.io/HCM.jl/>** — vignettes for the motifs, the identification
-engine, and an interference-vs-SUTVA showcase.
+At <https://xiangao.github.io/HCM.jl/> we work through the four examples and the
+identification procedure. We also compare the results allowing for interference with those
+assuming SUTVA.
 
 ```julia
 using HCM, DataFrames, StatsModels
@@ -70,7 +67,7 @@ or `:not_identified`. The three motifs round-trip exactly (`hcm_confounder()`, `
 
 ### The engine is identification-only, by design
 
-A real HCM application has three layers, and only the first is graph-determined:
+What does the graph tell us? Of the following three decisions only the first follows from the graph.
 
 1. **collapse + do-calculus → verdict + functional** — generalizable; this is what `identify_hcm` automates.
 2. **mechanism constraints that make a latent observable** — *not* graph-determined; a domain modelling choice.
@@ -101,5 +98,5 @@ gated and skipped unless you opt in. To run them, set `HCM_SAMPLING_TESTS=1`:
 HCM_SAMPLING_TESTS=1 julia --project=. test/runtests.jl
 ```
 
-These sampling tests fit real models and are slow; they are skipped by default so the
-suite stays quick for routine checks and CI.
+These tests take a while since we actually draw from the posterior. We skip them by default
+in routine checks and continuous integration.

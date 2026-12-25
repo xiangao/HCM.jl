@@ -1,9 +1,9 @@
 # Interference vs. SUTVA
 
-Most causal analyses assume **no interference** — one subunit's treatment does not affect another's
-outcome (part of SUTVA). When that fails, the policy-relevant effect of treating everyone is *not*
-the within-unit comparison those analyses estimate. This vignette shows what modelling the
-interference channel buys you, and what assuming it away costs.
+Suppose we treat half the students in a class. The other half may benefit too. In comparing
+the two halves we miss this part of the gain. In particular we can’t use the comparison to
+say what we would gain by treating everybody. We’ll fit the hierarchical model twice,
+allowing for interference and then ruling it out as we do under SUTVA.
 
 ## The setup
 
@@ -68,9 +68,9 @@ effect is clearly negative (−0.34): strong enough interference flips the sign 
 
 ![Modelling interference recovers the total effect; assuming no spillover recovers only the direct effect.](../assets/interference_vs_sutva.png)
 
-The blue line (interference-HCM) is the true total effect; the orange line (confounder-HCM, which
-assumes no spillover) tracks only the direct effect; the shaded wedge between them is the discarded
-spillover.
+Compare the blue and orange lines. In blue we have the true total effect with interference.
+In orange we have only the direct effect from the confounder model assuming no spillover.
+The shaded area shows how much we leave out.
 
 A note on **naive aggregate OLS** (regressing unit-mean $y$ on unit-mean $a$): we deliberately leave
 it *off* the figure. In this DGP treatment is randomized ($a \perp u$), so the aggregate slope
